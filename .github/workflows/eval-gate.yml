@@ -1,0 +1,48 @@
+# Eval gate trong CI (slide §3): mọi PR thêm/sửa bundle phải qua gate trước khi được merge.
+name: eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "release/bundles/**"
+      - "release/policy.yaml"
+      - "src/**"
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Đường dẫn bundle cần chạy gate, ví dụ release/bundles/v2.yaml"
+        required: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cài thư viện lõi (không cần ADK/Langfuse)
+        run: pip install "pyyaml>=6.0" "python-dotenv>=1.0" "pytest>=8.0"
+      - name: Test công khai
+        run: pytest -q
+      - name: Eval gate cho các bundle trong PR
+        env:
+          INPUT_CANDIDATE: ${{ github.event.inputs.candidate }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$INPUT_CANDIDATE" ]; then
+            files="$INPUT_CANDIDATE"
+          else
+            files=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- 'release/bundles/*.yaml')
+          fi
+          if [ -z "$files" ]; then echo "PR không thêm/sửa bundle nào -> bỏ qua gate"; exit 0; fi
+          status=0
+          for f in $files; do
+            echo "::group::gate $f"
+            python src/run.py ci --candidate "$f" || status=$?
+            echo "::endgroup::"
+          done
+          # exit 1 = FAIL, 2 = INCONCLUSIVE: cả hai đều chặn merge
+          exit $status

@@ -1,0 +1,10 @@
+# Python >= 3.10 (khuyến nghị 3.11)
+# Lõi lab (CP0, CP2–CP5, bonus) — chạy offline được, không cần API key LLM
+pyyaml>=6.0
+python-dotenv>=1.0
+pytest>=8.0
+langfuse>=4.0,<5          # gửi trace + mirror registry (cần key Langfuse)
+
+# CP1 — trace agent Google ADK (cần GOOGLE_API_KEY)
+google-adk>=2.2,<3
+openinference-instrumentation-google-adk
