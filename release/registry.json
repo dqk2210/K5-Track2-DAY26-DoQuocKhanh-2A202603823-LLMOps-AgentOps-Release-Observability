@@ -7,20 +7,59 @@
       "bundle_path": "release/bundles/v1.yaml",
       "model": "logix-mini",
       "commit_message": "v1 baseline production",
-      "created_at": "2026-12-12T15:58:16+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T11:19:59+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:6e303fa20bec225f",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2 bo sung luat P1/P2/P3, dieu kien escalate va vi du phan loai",
+      "created_at": "2026-12-12T11:20:42+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:49af8813dcdcd43f",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T11:21:09+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
       "label": "production",
       "from": null,
       "to": 1,
-      "at": "2026-12-12T15:58:16+00:00",
+      "at": "2026-12-12T11:20:00+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T11:20:48+00:00",
+      "reason": "release rel-1a5cb7bc5f: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T11:21:15+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan trong dem (INC-2026-001)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T11:21:21+00:00",
+      "reason": "rollback: Phat hien regression nghiem trong sau override hotfix v3 (INC-2026-001)"
     }
   ]
 }
