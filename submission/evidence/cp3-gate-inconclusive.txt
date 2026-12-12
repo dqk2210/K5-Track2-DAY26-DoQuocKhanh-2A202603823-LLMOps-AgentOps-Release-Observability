@@ -1,0 +1,3 @@
+﻿
+GATE (gate-v1): INCONCLUSIVE
+  - candidate có n=10 < min_samples=15
